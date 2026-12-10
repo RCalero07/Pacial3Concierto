@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaliBoletas | Venta de boletas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- VENTANA 1: LOGIN -->
+<div id="vistaLogin" class="vista-login">
+  <div class="login-card">
+    <div class="marca">🎟️ <span>Cali</span>Boletas</div>
+    <p class="subtitulo">Ingresa para gestionar las ventas</p>
+
+    <label for="usuario">Usuario</label>
+    <input id="usuario" type="text" placeholder="Usuario">
+
+    <label for="clave">Contraseña</label>
+    <input id="clave" type="password" placeholder="Contraseña">
+
+    <button id="btnLogin" class="btn-principal">Ingresar</button>
+    <p id="errorLogin"></p>
+  </div>
+</div>
+
+<!-- VENTANA 2: APLICACIÓN -->
+<div id="vistaApp" class="oculto">
+  <header class="barra">
+    <div class="marca">🎟️ <span>Cali</span>Boletas</div>
+    <nav>
+      <button id="tabEventos" class="activa">Eventos</button>
+      <button id="tabCompra">Compra</button>
+      <button id="tabCerrar" class="cerrar">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="contenido">
+
+    <!-- Pestaña 1 -->
+    <section id="seccionEventos" class="seccion">
+      <h2>Próximos conciertos</h2>
+      <div class="carrusel">
+        <button id="btnAnterior" class="flecha">◀</button>
+        <div class="tarjeta-evento">
+          <img id="imgEvento" src="" alt="Concierto">
+          <div class="info-evento">
+            <h3 id="nombreEvento"></h3>
+            <p id="fechaEvento"></p>
+          </div>
+        </div>
+        <button id="btnSiguiente" class="flecha">▶</button>
+      </div>
+    </section>
+
+    <!-- Pestaña 2 -->
+    <section id="seccionCompra" class="seccion oculto">
+      <h2>Compra de boletas</h2>
+      <div class="panel">
+        <div class="grid-form">
+          <div>
+            <label for="nombre">Primer nombre</label>
+            <input id="nombre" placeholder="Primer nombre">
+          </div>
+          <div>
+            <label for="apellido">Primer apellido</label>
+            <input id="apellido" placeholder="Primer apellido">
+          </div>
+          <div>
+            <label for="cedula">Cédula</label>
+            <input id="cedula" placeholder="Cédula">
+          </div>
+          <div>
+            <label for="evento">Evento</label>
+            <select id="evento"></select>
+          </div>
+          <div>
+            <label for="cantidad">Cantidad (máx. 3)</label>
+            <input id="cantidad" type="number" min="1" max="3" placeholder="Cantidad (máx. 3)">
+          </div>
+        </div>
+
+        <button id="btnRegistrar" class="btn-principal">Registrar</button>
+        <p id="mensajeCompra"></p>
+
+        <div id="cajaPago" class="oculto caja-pago">
+          <h3>Método de pago</h3>
+          <select id="metodoPago">
+            <option value="">Seleccione...</option>
+            <option>Tarjeta débito</option>
+            <option>Tarjeta crédito</option>
+            <option>Punto de venta físico</option>
+          </select>
+          <button id="btnConfirmar" class="btn-principal">Confirmar compra</button>
+        </div>
+      </div>
+
+      <h3 class="titulo-lista">Compras realizadas</h3>
+      <ul id="areaCompras"></ul>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
